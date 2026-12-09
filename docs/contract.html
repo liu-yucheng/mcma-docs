@@ -159,13 +159,35 @@ page refreshes the state every 3 seconds while the tab is visible.</p>
 a request whose <code>origin</code> host differs from the request host. A request body over 64 KiB is
 refused.</p>
 <h2>Write scope</h2>
-<p>A pass prefers to write inside three roots: the app data of the plugin (ad), the current DeepSeek
-Harness workspace (cws), and the problem workspace (pws). The problem workspace is the session
-directory <code>&lt;cws&gt;/&lt;session&gt;/</code>, and its temporary directory is <code>&lt;pws&gt;/.tmp/</code>. The stage prompt names
-the roots, asks the subagent to hold the scope, and states that the scope is a preference. The
-plugin sets no sandbox rule and no file guard. A subagent sometimes must leave the roots to make a
-task work, so the prompt asks for a deliberate, small write and a reported path and reason instead
-of a denial.</p>
+<p>A pass prefers to write inside three roots. The stage prompt defines each root, and it holds the
+path of each root of the pass.</p>
+<table>
+<thead>
+<tr>
+<th>Root</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App data (ad)</td>
+<td>The data directory of the plugin. The default is <code>~/.dsh-mcma</code>.</td>
+</tr>
+<tr>
+<td>Current workspace (cws)</td>
+<td>The workspace of the DeepSeek Harness session in which the plugin runs.</td>
+</tr>
+<tr>
+<td>Problem workspace (pws)</td>
+<td>A subdirectory of the current workspace. Its base name is <code>&lt;timestamp&gt;_&lt;problem_basename&gt;_&lt;rerun_count&gt;</code>.</td>
+</tr>
+</tbody></table>
+<p>The problem workspace is the session directory <code>&lt;cws&gt;/&lt;session&gt;/</code>, and its temporary directory is
+<code>&lt;pws&gt;/.tmp/</code>. The problem base name is the base name of the problem item without its extension.
+The session identifier is the base name of the problem workspace, and the session record holds the
+mode. The stage prompt asks the subagent to hold the scope, and it states that the scope is a
+preference. The plugin sets no sandbox rule and no file guard. A subagent sometimes must leave the
+roots to make a task work, so the prompt asks for a deliberate, small write and a reported path and
+reason instead of a denial.</p>
 <p>The stage prompt moves every cache variable and every managed interpreter into the temporary
 directory, so a stage needs no write to the home directory. The runner records the top-level
 entries of the three roots before the first stage. At the end of the pass it deletes <code>&lt;pws&gt;/.tmp/</code>,

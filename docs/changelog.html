@@ -38,6 +38,11 @@ branch.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><code>v0.42.4</code></td>
+<td>2026-12-09</td>
+<td>Stated the meaning of the three write roots in the stage prompt. The app data is the data directory of the plugin, and its default is <code>~/.dsh-mcma</code>. The current workspace is the workspace of the DSH session in which the plugin runs. The problem workspace is a subdirectory of the current workspace, and its base name is <code>&lt;timestamp&gt;_&lt;problem_basename&gt;_&lt;rerun_count&gt;</code>. The session identifier therefore holds no mode segment; the session record holds the mode, and the rerun count ignores the mode, so one problem in two modes takes two directory names in one second.</td>
+</tr>
+<tr>
 <td><code>v0.42.3</code></td>
 <td>2026-12-09</td>
 <td>Replaced the hard write scope rule with a prompt instruction. Each stage prompt now names the app data (ad), the current workspace (cws), and the problem workspace (pws) as the default write area, states that the plugin sets no sandbox rule and no file guard, and asks the subagent to do its best to hold the scope. A subagent may leave the roots when a task needs it, if the write is deliberate and it reports the path and the reason. The stray sweep stays as cleanup and is not a write guard. The plugin version constant now follows the package version.</td>
