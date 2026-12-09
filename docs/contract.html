@@ -159,15 +159,19 @@ page refreshes the state every 3 seconds while the tab is visible.</p>
 a request whose <code>origin</code> host differs from the request host. A request body over 64 KiB is
 refused.</p>
 <h2>Write scope</h2>
-<p>A pass writes only below four roots: the current DeepSeek Harness workspace (cws), the problem
-workspace (pws), the app data of the plugin (ad), and the temporary directories (temp). The problem
-workspace is the session directory <code>&lt;cws&gt;/&lt;session&gt;/</code>, and its temporary directory is
-<code>&lt;pws&gt;/.tmp/</code>. The stage prompt moves every cache variable and every managed interpreter into the
-temporary directory, so a stage needs no write to the home directory.</p>
-<p>The runner records the top-level entries of the three durable roots before the first stage. At the
-end of the pass it deletes <code>&lt;pws&gt;/.tmp/</code>, and it deletes each entry that is new and named in the
-stray list, such as <code>venv</code>, <code>__pycache__</code>, <code>.cache</code>, or <code>node_modules</code>. It deletes no entry that the
-record holds, no <code>code/.venv/</code>, and no <code>.git</code>.</p>
+<p>A pass prefers to write inside three roots: the app data of the plugin (ad), the current DeepSeek
+Harness workspace (cws), and the problem workspace (pws). The problem workspace is the session
+directory <code>&lt;cws&gt;/&lt;session&gt;/</code>, and its temporary directory is <code>&lt;pws&gt;/.tmp/</code>. The stage prompt names
+the roots, asks the subagent to hold the scope, and states that the scope is a preference. The
+plugin sets no sandbox rule and no file guard. A subagent sometimes must leave the roots to make a
+task work, so the prompt asks for a deliberate, small write and a reported path and reason instead
+of a denial.</p>
+<p>The stage prompt moves every cache variable and every managed interpreter into the temporary
+directory, so a stage needs no write to the home directory. The runner records the top-level
+entries of the three roots before the first stage. At the end of the pass it deletes <code>&lt;pws&gt;/.tmp/</code>,
+and it deletes each new tool entry that spilled into a root, such as <code>venv</code>, <code>__pycache__</code>,
+<code>.cache</code>, or <code>node_modules</code>. The sweep is cleanup, not a guard. It deletes no entry that the record
+holds, no <code>code/.venv/</code>, and no <code>.git</code>.</p>
 <h2>Command output</h2>
 <p>The command cards read the text of one command row. The row holds one line for each pattern:</p>
 <pre><code class="language-text">Mode: &lt;Tutoring|Grading&gt;

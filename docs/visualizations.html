@@ -191,7 +191,9 @@ The training records belong to the loop and live in the app data.</p>
 Evaluator reads the workspace. The plugin reads `evals.json` and writes `loss.json`. A temporary
 entry, one whose name starts with a dot, does not survive a stage: the runner deletes it and keeps
 `code/.venv/`, `.git`, and `.tmp`. The runner deletes the temporary directory at the end of the
-pass.</figcaption>
+pass. Each file prefers to land in one of three roots: the app data, the current workspace, and the
+problem workspace. The stage prompt states that preference, and it leaves the subagent free to
+write outside the roots when a task needs it.</figcaption>
 </figure><h2>4. When the parameters roll back</h2>
 <p>A validation pass compares its loss with the best loss that a kept version reached. The comparison
 uses a tolerance of 0.02. Three worse passes in a row restore the best version.</p>
