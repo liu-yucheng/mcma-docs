@@ -38,6 +38,26 @@ branch.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><code>v0.42.3</code></td>
+<td>2026-12-09</td>
+<td>Replaced the hard write scope rule with a prompt instruction. Each stage prompt now names the app data (ad), the current workspace (cws), and the problem workspace (pws) as the default write area, states that the plugin sets no sandbox rule and no file guard, and asks the subagent to do its best to hold the scope. A subagent may leave the roots when a task needs it, if the write is deliberate and it reports the path and the reason. The stray sweep stays as cleanup and is not a write guard. The plugin version constant now follows the package version.</td>
+</tr>
+<tr>
+<td><code>v0.42.2</code></td>
+<td>2026-12-09</td>
+<td>Updated the injected text style guides to version 0.1.1.</td>
+</tr>
+<tr>
+<td><code>v0.42.1</code></td>
+<td>2026-12-07</td>
+<td>Took the short-run maturity configuration of the sibling project exactly: the floor 0.5, the ceiling 0.95, the initial weight 0.95, the decay factor 0.9, the aspect weights 0.5 and 0.5, and the targets of 12 statements, 4000 bytes, 3 versions, and 12 items. The level-two loss blends the two losses again, as <code>w * short + (1 - w) * long</code>.</td>
+</tr>
+<tr>
+<td><code>v0.42.0</code></td>
+<td>2026-12-07</td>
+<td>Defined the loss on three levels: the level-one loss is the weighted mean of the subagent losses, each subagent loss blends a short-run maturity term with a long-run quality term, and the level-three readings stay declared. The loss record now holds the levels and the learning comparison. A validation action answers a stabilized reading: a stable improvement keeps the version, and a worse pass counts as a regression towards the rollback threshold.</td>
+</tr>
+<tr>
 <td><code>v0.41.2</code></td>
 <td>2026-11-22</td>
 <td>Named the four roots of a pass in every stage prompt and every evolution prompt: the current DeepSeek Harness workspace (cws), the problem workspace (pws), the app data of the plugin (ad), and the temporary directories (temp). The rule list, the session facts, and the documentation use the same four names.</td>
